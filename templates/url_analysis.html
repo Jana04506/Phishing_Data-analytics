@@ -1,0 +1,251 @@
+{% extends "layout.html" %}
+
+{% block title %}
+URL Analysis | PhishGuard
+{% endblock %}
+
+{% block page_title %}
+🔗 URL Analysis Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- ================= KPI CARDS ================= -->
+
+    <div class="row g-4">
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="dashboard-card glow">
+
+                <div class="card-icon blue">
+                    <i class="bi bi-link-45deg"></i>
+                </div>
+
+                <h5>URL Length</h5>
+
+                <h2>Analysis</h2>
+
+                <small>Website URL Distribution</small>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="dashboard-card glow">
+
+                <div class="card-icon red">
+                    <i class="bi bi-globe"></i>
+                </div>
+
+                <h5>IP Address</h5>
+
+                <h2>Detection</h2>
+
+                <small>IP Based URLs</small>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="dashboard-card glow">
+
+                <div class="card-icon green">
+                    <i class="bi bi-at"></i>
+                </div>
+
+                <h5>@ Symbol</h5>
+
+                <h2>Analysis</h2>
+
+                <small>Suspicious URLs</small>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="dashboard-card glow">
+
+                <div class="card-icon yellow">
+                    <i class="bi bi-arrow-repeat"></i>
+                </div>
+
+                <h5>Redirect</h5>
+
+                <h2>Analysis</h2>
+
+                <small>Multiple Redirects</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= CHARTS ================= -->
+
+    <div class="row mt-4">
+
+        <div class="col-lg-6">
+
+            <div class="dashboard-card chart-card">
+
+                <h4 class="chart-title">
+
+                    URL Length Distribution
+
+                </h4>
+
+                {{ url_length_chart | safe }}
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="dashboard-card chart-card">
+
+                <h4 class="chart-title">
+
+                    IP Address Usage
+
+                </h4>
+
+                {{ ip_chart | safe }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row mt-4">
+
+        <div class="col-lg-6">
+
+            <div class="dashboard-card chart-card">
+
+                <h4 class="chart-title">
+
+                    @ Symbol Analysis
+
+                </h4>
+
+                {{ at_chart | safe }}
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="dashboard-card chart-card">
+
+                <h4 class="chart-title">
+
+                    Prefix / Suffix Analysis
+
+                </h4>
+
+                {{ prefix_chart | safe }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= TABLE ================= -->
+
+    <div class="row mt-4">
+
+        <div class="col-lg-12">
+
+            <div class="dashboard-card">
+
+                <h4 class="chart-title">
+
+                    🔍 URL Risk Indicators
+
+                </h4>
+
+                <table class="table table-dark table-hover">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Indicator</th>
+
+                            <th>Risk Level</th>
+
+                            <th>Description</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>Long URL</td>
+
+                            <td><span class="badge bg-danger">High</span></td>
+
+                            <td>Long URLs are commonly used in phishing attacks.</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>IP Address in URL</td>
+
+                            <td><span class="badge bg-danger">High</span></td>
+
+                            <td>Legitimate websites rarely use IP addresses directly.</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>@ Symbol</td>
+
+                            <td><span class="badge bg-warning text-dark">Medium</span></td>
+
+                            <td>May redirect users to fake websites.</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Prefix-Suffix</td>
+
+                            <td><span class="badge bg-warning text-dark">Medium</span></td>
+
+                            <td>Hyphenated domains can be suspicious.</td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

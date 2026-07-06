@@ -1,0 +1,315 @@
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:260px;
+
+    height:100vh;
+
+    background:linear-gradient(180deg,#0F172A,#111827);
+
+    border-right:1px solid rgba(255,255,255,.08);
+
+    box-shadow:5px 0 30px rgba(0,0,0,.35);
+
+    overflow-y:auto;
+
+    z-index:1000;
+
+}
+
+/* ==========================================
+   LOGO
+========================================== */
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:12px;
+
+    padding:30px 20px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.logo i{
+
+    font-size:36px;
+
+    color:#00E5FF;
+
+}
+
+.logo span{
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:white;
+
+    letter-spacing:1px;
+
+}
+
+/* ==========================================
+   MENU
+========================================== */
+
+.sidebar ul{
+
+    list-style:none;
+
+    padding:25px 15px;
+
+}
+
+.sidebar ul li{
+
+    margin-bottom:12px;
+
+}
+
+.sidebar ul li a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:15px 18px;
+
+    text-decoration:none;
+
+    color:#CBD5E1;
+
+    font-size:16px;
+
+    font-weight:500;
+
+    border-radius:14px;
+
+    transition:all .3s ease;
+
+}
+
+.sidebar ul li a i{
+
+    font-size:20px;
+
+    width:25px;
+
+    text-align:center;
+
+}
+
+/* ==========================================
+   HOVER EFFECT
+========================================== */
+
+.sidebar ul li a:hover{
+
+    background:linear-gradient(90deg,#00E5FF,#0284C7);
+
+    color:#ffffff;
+
+    transform:translateX(8px);
+
+    box-shadow:0 0 18px rgba(0,229,255,.45);
+
+}
+
+/* ==========================================
+   ACTIVE MENU
+========================================== */
+
+.sidebar ul li a.active{
+
+    background:linear-gradient(90deg,#00E5FF,#0284C7);
+
+    color:white;
+
+    box-shadow:0 0 20px rgba(0,229,255,.5);
+
+}
+
+/* ==========================================
+   TOP NAVBAR
+========================================== */
+
+.top-navbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:35px;
+
+}
+
+/* ==========================================
+   RIGHT SIDE
+========================================== */
+
+.navbar-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+/* ==========================================
+   ICON BUTTONS
+========================================== */
+
+.notification-btn,
+.theme-btn{
+
+    width:48px;
+
+    height:48px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#1E293B;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.notification-btn:hover,
+.theme-btn:hover{
+
+    background:#00E5FF;
+
+    color:black;
+
+    transform:scale(1.1);
+
+}
+
+/* ==========================================
+   PROFILE
+========================================== */
+
+.profile{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    background:#1E293B;
+
+    padding:8px 15px;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.profile:hover{
+
+    background:#00E5FF;
+
+    color:black;
+
+}
+
+.profile i{
+
+    font-size:28px;
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media(max-width:992px){
+
+.sidebar{
+
+    width:80px;
+
+}
+
+.logo span{
+
+    display:none;
+
+}
+
+.sidebar ul li a span{
+
+    display:none;
+
+}
+
+.sidebar ul li a{
+
+    justify-content:center;
+
+}
+
+.main-content{
+
+    margin-left:80px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.sidebar{
+
+    left:-260px;
+
+    transition:.3s;
+
+}
+
+.sidebar.show{
+
+    left:0;
+
+}
+
+.main-content{
+
+    margin-left:0;
+
+}
+
+}

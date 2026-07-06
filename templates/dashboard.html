@@ -1,0 +1,301 @@
+{% extends "layout.html" %}
+
+{% block title %}
+PhishGuard | Dashboard
+{% endblock %}
+
+{% block page_title %}
+Dashboard Overview
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- ===================== KPI CARDS ===================== -->
+
+    <div class="row g-4">
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="dashboard-card glow">
+
+                <div class="card-icon blue">
+                    <i class="bi bi-globe2"></i>
+                </div>
+
+                <h5>Total Websites</h5>
+
+                <h2 id="totalCounter">{{ total }}</h2>
+
+                <small>Total records analysed</small>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="dashboard-card glow">
+
+                <div class="card-icon red">
+                    <i class="bi bi-bug-fill"></i>
+                </div>
+
+                <h5>Phishing Websites</h5>
+
+                <h2 id="phishingCounter">{{ phishing }}</h2>
+
+                <small>Detected phishing sites</small>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="dashboard-card glow">
+
+                <div class="card-icon green">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+
+                <h5>Legitimate Websites</h5>
+
+                <h2 id="legitimateCounter">{{ legitimate }}</h2>
+
+                <small>Safe websites</small>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="dashboard-card glow">
+
+                <div class="card-icon yellow">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+
+                <h5>Phishing Rate</h5>
+
+                <h2>{{ percentage }}%</h2>
+
+                <small>Overall phishing percentage</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===================== CHARTS ===================== -->
+
+    <div class="row mt-4">
+
+        <div class="col-lg-8">
+
+            <div class="dashboard-card chart-card">
+
+                <h4 class="chart-title">
+                    Website Distribution
+                </h4>
+
+                {{ pie_chart | safe }}
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="dashboard-card chart-card">
+
+                <h4 class="chart-title">
+                    Top Phishing Indicators
+                </h4>
+
+                <div class="list-group mt-4">
+
+                    <div class="list-group-item">
+                        🔗 Long URL Length
+                    </div>
+
+                    <div class="list-group-item">
+                        🌐 IP Address in URL
+                    </div>
+
+                    <div class="list-group-item">
+                        🔒 Invalid SSL Certificate
+                    </div>
+
+                    <div class="list-group-item">
+                        ⚠️ New Domain Registration
+                    </div>
+
+                    <div class="list-group-item">
+                        🔄 Multiple Redirects
+                    </div>
+
+                    <div class="list-group-item">
+                        🚫 HTTPS Token Issues
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===================== LOWER SECTION ===================== -->
+
+    <div class="row mt-4">
+
+        <div class="col-lg-6">
+
+            <div class="dashboard-card">
+
+                <h4 class="chart-title">
+
+                    🚨 Recent Threat Activity
+
+                </h4>
+
+                <table class="table table-dark table-hover">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Threat</th>
+
+                            <th>Severity</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>Long URL Detected</td>
+
+                            <td>
+
+                                <span class="badge bg-danger">
+
+                                    High
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Invalid SSL</td>
+
+                            <td>
+
+                                <span class="badge bg-warning text-dark">
+
+                                    Medium
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>HTTPS Enabled</td>
+
+                            <td>
+
+                                <span class="badge bg-success">
+
+                                    Safe
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Domain Age Verified</td>
+
+                            <td>
+
+                                <span class="badge bg-success">
+
+                                    Safe
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="dashboard-card">
+
+                <h4 class="chart-title">
+
+                    Quick Navigation
+
+                </h4>
+
+                <div class="d-grid gap-3 mt-4">
+
+                    <a href="/url-analysis" class="btn btn-primary">
+
+                        🔗 URL Analysis
+
+                    </a>
+
+                    <a href="/security-analysis" class="btn btn-success">
+
+                        🔒 Security Analysis
+
+                    </a>
+
+                    <a href="/risk-insights" class="btn btn-warning">
+
+                        ⚠️ Risk Insights
+
+                    </a>
+
+                    <a href="/recommendations" class="btn btn-info">
+
+                        📖 Recommendations
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

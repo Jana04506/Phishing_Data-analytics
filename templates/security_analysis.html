@@ -1,0 +1,117 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Security Analysis | PhishGuard
+{% endblock %}
+
+{% block page_title %}
+🔒 Security Analysis
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- ================= KPI ================= -->
+
+    <div class="row g-4">
+
+        <div class="col-lg-4">
+
+            <div class="dashboard-card glow">
+
+                <div class="card-icon green">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+
+                <h5>SSL Final State</h5>
+
+                <p>SSL Certificate Distribution</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="dashboard-card glow">
+
+                <div class="card-icon blue">
+                    <i class="bi bi-lock-fill"></i>
+                </div>
+
+                <h5>HTTPS Token</h5>
+
+                <p>HTTPS Security Analysis</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="dashboard-card glow">
+
+                <div class="card-icon red">
+                    <i class="bi bi-calendar-event"></i>
+                </div>
+
+                <h5>Domain Registration</h5>
+
+                <p>Domain Registration Length</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= Charts ================= -->
+
+    <div class="row mt-4">
+
+        <div class="col-lg-6">
+
+            <div class="dashboard-card chart-card">
+
+                <h4>SSL Final State</h4>
+
+                {{ ssl_chart|safe }}
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="dashboard-card chart-card">
+
+                <h4>HTTPS Token Analysis</h4>
+
+                {{ https_chart|safe }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row mt-4">
+
+        <div class="col-lg-12">
+
+            <div class="dashboard-card chart-card">
+
+                <h4>Domain Registration Length</h4>
+
+                {{ domain_chart|safe }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
